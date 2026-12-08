@@ -1,0 +1,361 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>New Material Request - Superfine</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F5F5F5; /* Level 0 Background */
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed-dim": "#82db7e",
+                        "primary-fixed": "#ffdad6",
+                        "on-tertiary": "#ffffff",
+                        "surface-variant": "#e2e2e2",
+                        "on-primary-container": "#fff2f0",
+                        "primary": "#af101a",
+                        "secondary-container": "#54a0fe",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed-variant": "#004786",
+                        "surface-tint": "#ba1a20",
+                        "surface": "#f9f9f9",
+                        "surface-container-low": "#f3f3f3",
+                        "on-tertiary-fixed": "#002204",
+                        "inverse-on-surface": "#f1f1f1",
+                        "on-surface": "#1a1c1c",
+                        "surface-container": "#eeeeee",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-container": "#003567",
+                        "on-background": "#1a1c1c",
+                        "on-primary-fixed": "#410003",
+                        "tertiary-fixed": "#9df898",
+                        "tertiary-container": "#298030",
+                        "secondary-fixed-dim": "#a5c8ff",
+                        "on-error": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed-variant": "#005312",
+                        "surface-container-high": "#e8e8e8",
+                        "secondary": "#005faf",
+                        "surface-container-highest": "#e2e2e2",
+                        "surface-bright": "#f9f9f9",
+                        "inverse-primary": "#ffb3ac",
+                        "primary-fixed-dim": "#ffb3ac",
+                        "on-primary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "background": "#f9f9f9",
+                        "on-surface-variant": "#5b403d",
+                        "on-primary-fixed-variant": "#930010",
+                        "outline": "#8f6f6c",
+                        "on-tertiary-container": "#daffd1",
+                        "error": "#ba1a1a",
+                        "surface-dim": "#dadada",
+                        "on-secondary-fixed": "#001c3a",
+                        "inverse-surface": "#2f3131",
+                        "primary-container": "#d32f2f",
+                        "tertiary": "#016619",
+                        "secondary-fixed": "#d4e3ff",
+                        "outline-variant": "#e4beba"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "stack-md": "16px",
+                        "gutter": "16px",
+                        "stack-sm": "8px",
+                        "container-margin": "24px",
+                        "stack-lg": "24px",
+                        "stack-xs": "4px",
+                        "unit": "4px",
+                        "stack-xl": "40px"
+                    },
+                    "fontFamily": {
+                        "title-lg": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "code-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "title-lg": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                        "code-md": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#F5F5F5] text-on-surface antialiased flex">
+<!-- Shared Component: SideNavBar -->
+<nav class="h-[1024px] w-64 fixed left-0 top-0 bg-surface dark:bg-surface-dim shadow-sm border-r border-surface-variant flex flex-col py-container-margin z-20" data-stitch-vh="h-[1024px]===h-screen">
+<div class="px-gutter mb-stack-lg">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container/20 flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined">factory</span>
+</div>
+<div>
+<h1 class="text-title-lg font-title-lg font-bold text-primary dark:text-primary-fixed-dim">Superfine</h1>
+<p class="text-label-md font-label-md text-on-surface-variant">Manufacturing Portal</p>
+</div>
+</div>
+</div>
+<div class="px-4 mb-stack-md">
+<button class="w-full flex items-center justify-center gap-2 bg-primary-container text-on-primary-container py-2 px-4 rounded-lg hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-[20px]">add</span>
+<span class="text-body-md font-body-md font-medium">New Request</span>
+</button>
+</div>
+<div class="flex-1 overflow-y-auto">
+<ul class="flex flex-col gap-1">
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-body-md font-body-md">Dashboard</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-primary dark:text-primary-fixed-dim bg-primary-container/10 dark:bg-primary-container/20 border-r-4 border-primary transition-all" href="#">
+<span class="material-symbols-outlined">description</span>
+<span class="text-body-md font-body-md font-medium">Material Requests</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">assignment_turned_in</span>
+<span class="text-body-md font-body-md">Approvals</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="text-body-md font-body-md">Inventory</span>
+</a>
+</li>
+</ul>
+</div>
+<div class="mt-auto border-t border-surface-variant pt-stack-md">
+<ul class="flex flex-col gap-1">
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-body-md font-body-md">Settings</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="text-body-md font-body-md">Support</span>
+</a>
+</li>
+</ul>
+</div>
+</nav>
+<!-- Shared Component: TopAppBar -->
+<header class="fixed top-0 right-0 w-[calc(100%-16rem)] h-16 bg-surface dark:bg-surface-dim border-b border-surface-variant flex justify-between items-center px-gutter z-10">
+<div class="flex items-center">
+<h2 class="text-title-lg font-title-lg text-on-surface font-semibold">Superfine Manufacturing</h2>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden md:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="pl-10 pr-4 py-2 border border-surface-variant rounded-full bg-surface-container-low text-body-md focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary-container transition-all" placeholder="Search..." type="text">
+</div>
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors focus:outline-none focus:ring-2 focus:ring-primary/20 rounded-full">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors focus:outline-none focus:ring-2 focus:ring-primary/20 rounded-full">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 mt-16 p-container-margin w-full min-h-[calc(1024px-4rem)] flex flex-col" data-stitch-vh="min-h-[calc(1024px-4rem)]===min-h-[calc(100vh-4rem)]">
+<div class="max-w-4xl w-full mx-auto flex-1 flex flex-col">
+<div class="mb-stack-lg">
+<h1 class="text-headline-lg font-headline-lg text-on-surface mb-2">New Material Request</h1>
+<p class="text-body-md font-body-md text-on-surface-variant">Fill out the details below to request materials from inventory.</p>
+</div>
+<!-- Form Card -->
+<div class="bg-surface-container-lowest rounded-xl shadow-[0px_2px_4px_rgba(0,0,0,0.05)] border border-surface-variant overflow-hidden flex-1 flex flex-col">
+<div class="p-stack-lg flex-1">
+<!-- Section 1: Request Overview -->
+<section class="mb-stack-xl">
+<h3 class="text-title-lg font-title-lg text-on-surface mb-stack-md flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">info</span>
+                            Request Overview
+                        </h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-stack-lg">
+<div class="flex flex-col gap-2">
+<label class="text-label-md font-label-md text-on-surface" for="request-title">Request Title</label>
+<input class="h-10 px-3 border border-surface-variant rounded bg-surface-container-lowest text-body-md font-body-md focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container/20 transition-all" id="request-title" placeholder="e.g., Facility Maintenance Supplies" type="text">
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-label-md font-label-md text-on-surface" for="department">Department</label>
+<select class="h-10 px-3 border border-surface-variant rounded bg-surface-container-lowest text-body-md font-body-md focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container/20 transition-all" id="department">
+<option disabled selected value>Select Department</option>
+<option value="electrical">Electrical</option>
+<option value="plumbing">Plumbing</option>
+<option value="ac">AC/HVAC</option>
+<option value="general">General Maintenance</option>
+</select>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-label-md font-label-md text-on-surface">Priority</label>
+<div class="flex items-center gap-6 h-10">
+<label class="flex items-center gap-2 cursor-pointer">
+<input class="text-primary-container focus:ring-primary-container" name="priority" type="radio" value="low">
+<span class="text-body-md font-body-md text-on-surface">Low</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer">
+<input checked class="text-primary-container focus:ring-primary-container" name="priority" type="radio" value="medium">
+<span class="text-body-md font-body-md text-on-surface">Medium</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer">
+<input class="text-primary-container focus:ring-primary-container" name="priority" type="radio" value="high">
+<span class="text-body-md font-body-md text-error">High</span>
+</label>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-label-md font-label-md text-on-surface" for="date-required">Date Required</label>
+<input class="h-10 px-3 border border-surface-variant rounded bg-surface-container-lowest text-body-md font-body-md focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container/20 transition-all text-on-surface-variant" id="date-required" type="date">
+</div>
+</div>
+</section>
+<hr class="border-t border-surface-variant mb-stack-xl">
+<!-- Section 2: Material Items -->
+<section class="mb-stack-xl">
+<div class="flex justify-between items-center mb-stack-md">
+<h3 class="text-title-lg font-title-lg text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">format_list_bulleted</span>
+                                Materials List
+                            </h3>
+</div>
+<!-- Add Item Row -->
+<div class="bg-surface-container-low p-stack-md rounded-lg mb-stack-md border border-surface-variant">
+<div class="flex flex-col md:flex-row gap-stack-md items-end">
+<div class="flex-1 flex flex-col gap-2 w-full">
+<label class="text-label-md font-label-md text-on-surface" for="item-desc">Material Name/Description</label>
+<input class="h-10 px-3 border border-surface-variant rounded bg-surface-container-lowest text-body-md font-body-md focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container/20 transition-all" id="item-desc" placeholder="Search or type item..." type="text">
+</div>
+<div class="w-full md:w-32 flex flex-col gap-2">
+<label class="text-label-md font-label-md text-on-surface" for="item-qty">Quantity</label>
+<input class="h-10 px-3 border border-surface-variant rounded bg-surface-container-lowest text-body-md font-body-md focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container/20 transition-all" id="item-qty" placeholder="0" type="number">
+</div>
+<div class="w-full md:w-32 flex flex-col gap-2">
+<label class="text-label-md font-label-md text-on-surface" for="item-unit">Unit</label>
+<select class="h-10 px-3 border border-surface-variant rounded bg-surface-container-lowest text-body-md font-body-md focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container/20 transition-all" id="item-unit">
+<option value="pcs">pcs</option>
+<option value="meters">meters</option>
+<option value="kg">kg</option>
+<option value="boxes">boxes</option>
+</select>
+</div>
+<button class="w-full md:w-auto h-10 px-4 border border-primary-container text-primary-container rounded font-body-md font-medium hover:bg-primary-container/5 transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[20px]">add</span>
+                                    Add Item
+                                </button>
+</div>
+</div>
+<!-- Items Table -->
+<div class="border border-surface-variant rounded-lg overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-low text-label-md font-label-md text-on-surface-variant">
+<tr>
+<th class="px-4 py-3 font-medium">Description</th>
+<th class="px-4 py-3 font-medium w-24">Qty</th>
+<th class="px-4 py-3 font-medium w-24">Unit</th>
+<th class="px-4 py-3 font-medium w-16 text-center">Action</th>
+</tr>
+</thead>
+<tbody class="text-body-md font-body-md text-on-surface">
+<tr class="border-t border-surface-variant hover:bg-surface transition-colors">
+<td class="px-4 py-3">12AWG Copper Wire (Stranded)</td>
+<td class="px-4 py-3">50</td>
+<td class="px-4 py-3 text-on-surface-variant">meters</td>
+<td class="px-4 py-3 text-center">
+<button class="text-on-surface-variant hover:text-error transition-colors p-1 rounded-full hover:bg-surface-variant">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</td>
+</tr>
+<tr class="border-t border-surface-variant hover:bg-surface transition-colors">
+<td class="px-4 py-3">Standard Switch Plate Covers (White)</td>
+<td class="px-4 py-3">15</td>
+<td class="px-4 py-3 text-on-surface-variant">pcs</td>
+<td class="px-4 py-3 text-center">
+<button class="text-on-surface-variant hover:text-error transition-colors p-1 rounded-full hover:bg-surface-variant">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<hr class="border-t border-surface-variant mb-stack-xl">
+<!-- Section 3: Additional Notes -->
+<section>
+<h3 class="text-title-lg font-title-lg text-on-surface mb-stack-md flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">notes</span>
+                            Additional Notes
+                        </h3>
+<div class="flex flex-col gap-2">
+<label class="sr-only" for="remarks">Remarks</label>
+<textarea class="w-full p-3 border border-surface-variant rounded bg-surface-container-lowest text-body-md font-body-md focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container/20 transition-all resize-y" id="remarks" placeholder="Add any special instructions or context for this request..." rows="4"></textarea>
+</div>
+</section>
+</div>
+<!-- Footer Actions (Sticky to bottom of card) -->
+<div class="bg-surface-container-low border-t border-surface-variant p-stack-md flex justify-end gap-stack-md sticky bottom-0">
+<button class="px-6 py-2 text-on-surface-variant font-body-md font-medium hover:bg-surface-variant rounded transition-colors">
+                        Cancel
+                    </button>
+<button class="px-6 py-2 bg-primary-container text-on-primary-container rounded font-body-md font-medium hover:opacity-90 transition-opacity shadow-[0px_2px_4px_rgba(0,0,0,0.05)] flex items-center gap-2">
+                        Submit Request
+                        <span class="material-symbols-outlined text-[20px]">send</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+</body></html>

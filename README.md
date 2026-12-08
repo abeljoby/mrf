@@ -6,7 +6,9 @@ Run from the workspace with Python 3.10 or newer. No packages are needed.
 python3 demo/app.py
 ```
 
-Open [http://127.0.0.1:8000](http://127.0.0.1:8000) in a browser on the same machine. The demo opens a sample request at Engineer review. Use **Requests → New request** to start with a complaint number of your own.
+Open [http://127.0.0.1:8000](http://127.0.0.1:8000) in a browser on the same machine. Material Requests opens in the Engineer role. Use the profile icon at the top right to switch demo roles. Select **MRF-0001** for the sample walkthrough, or use **New request** to start with a complaint number of your own.
+
+The **Dashboard** links to the approval inbox, inventory register, purchasing, stock release and deliveries. On a fresh database, the request list includes four sample requests across three departments. Open a PR, PO or delivery note from its register to inspect or print it. Supervisors can edit a submitted request until the engineer approves it.
 
 ## Walkthrough
 
@@ -28,7 +30,7 @@ Use `--port 8001` if the default port is occupied. The demo uses one sample ware
 ## Project layout
 
 - [Demo application](demo/app.py) contains the server, workflow rules, and page rendering.
-- [Stylesheet](demo/static/style.css) contains the browser styles.
+- [Stylesheet](demo/static/style.css) and [material picker](demo/static/materials.js) are the browser assets.
 - `demo/data/` contains local SQLite data and is ignored by Git.
 - [Handoff brief](docs/handoff-brief.txt) and [implementation brief](docs/mrf-implementation-brief.md) contain the background and proposed production design.
 - [Workflow diagram](docs/images/mrf-flow.png) and [meeting notes](docs/images/notes-1.png) are the original visual references.

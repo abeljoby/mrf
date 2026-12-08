@@ -1,0 +1,345 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Material Requests - Superfine</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F5F5F5; /* Level 0 Background */
+        }
+        .card-shadow { box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.05); }
+        .card-hover:hover { box-shadow: 0px 8px 24px rgba(0, 0, 0, 0.12); transform: translateY(-2px); transition: all 0.2s ease; }
+        .input-focus:focus { border-color: #D32F2F; box-shadow: 0 0 0 4px rgba(211, 47, 47, 0.1); outline: none; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed": "#d4e3ff",
+                        "surface-dim": "#dadada",
+                        "on-error-container": "#93000a",
+                        "on-tertiary": "#ffffff",
+                        "surface": "#f9f9f9",
+                        "inverse-primary": "#ffb3ac",
+                        "surface-container-low": "#f3f3f3",
+                        "tertiary": "#016619",
+                        "tertiary-fixed": "#9df898",
+                        "background": "#f9f9f9",
+                        "primary-fixed": "#ffdad6",
+                        "surface-container-high": "#e8e8e8",
+                        "on-secondary-container": "#003567",
+                        "on-secondary-fixed": "#001c3a",
+                        "on-secondary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "outline-variant": "#e4beba",
+                        "on-error": "#ffffff",
+                        "on-secondary-fixed-variant": "#004786",
+                        "surface-container": "#eeeeee",
+                        "primary-fixed-dim": "#ffb3ac",
+                        "secondary-container": "#54a0fe",
+                        "surface-bright": "#f9f9f9",
+                        "on-background": "#1a1c1c",
+                        "on-primary": "#ffffff",
+                        "on-primary-container": "#fff2f0",
+                        "surface-variant": "#e2e2e2",
+                        "outline": "#8f6f6c",
+                        "primary": "#af101a",
+                        "surface-container-highest": "#e2e2e2",
+                        "primary-container": "#d32f2f",
+                        "on-surface-variant": "#5b403d",
+                        "on-tertiary-fixed-variant": "#005312",
+                        "secondary-fixed-dim": "#a5c8ff",
+                        "surface-tint": "#ba1a20",
+                        "on-tertiary-fixed": "#002204",
+                        "on-primary-fixed-variant": "#930010",
+                        "tertiary-container": "#298030",
+                        "inverse-surface": "#2f3131",
+                        "tertiary-fixed-dim": "#82db7e",
+                        "on-primary-fixed": "#410003",
+                        "secondary": "#005faf",
+                        "error": "#ba1a1a",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-container": "#daffd1",
+                        "on-surface": "#1a1c1c",
+                        "inverse-on-surface": "#f1f1f1"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "gutter": "16px",
+                        "container-margin": "24px",
+                        "stack-md": "16px",
+                        "stack-sm": "8px",
+                        "stack-xs": "4px",
+                        "unit": "4px",
+                        "stack-xl": "40px",
+                        "stack-lg": "24px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "code-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "title-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "code-md": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                        "title-lg": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#F5F5F5] text-on-surface antialiased flex">
+<!-- Shared Component: SideNavBar -->
+<nav class="h-[1024px] w-64 fixed left-0 top-0 bg-surface dark:bg-surface-dim shadow-sm border-r border-surface-variant flex flex-col py-container-margin z-20" data-stitch-vh="h-[1024px]===h-screen">
+<div class="px-gutter mb-stack-lg">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container/20 flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined">factory</span>
+</div>
+<div>
+<h1 class="text-title-lg font-title-lg font-bold text-primary dark:text-primary-fixed-dim">Superfine</h1>
+<p class="text-label-md font-label-md text-on-surface-variant">Manufacturing Portal</p>
+</div>
+</div>
+</div>
+<div class="px-4 mb-stack-md">
+<button class="w-full flex items-center justify-center gap-2 bg-primary-container text-on-primary-container py-2 px-4 rounded-lg hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-[20px]">add</span>
+<span class="text-body-md font-body-md font-medium">New Request</span>
+</button>
+</div>
+<div class="flex-1 overflow-y-auto">
+<ul class="flex flex-col gap-1">
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-body-md font-body-md">Dashboard</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-primary dark:text-primary-fixed-dim bg-primary-container/10 dark:bg-primary-container/20 border-r-4 border-primary transition-all" href="#">
+<span class="material-symbols-outlined">description</span>
+<span class="text-body-md font-body-md font-medium">Material Requests</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">assignment_turned_in</span>
+<span class="text-body-md font-body-md">Approvals</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="text-body-md font-body-md">Inventory</span>
+</a>
+</li>
+</ul>
+</div>
+<div class="mt-auto border-t border-surface-variant pt-stack-md">
+<ul class="flex flex-col gap-1">
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-body-md font-body-md">Settings</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="text-body-md font-body-md">Support</span>
+</a>
+</li>
+</ul>
+</div>
+</nav>
+<!-- Shared Component: TopAppBar -->
+<header class="fixed top-0 right-0 w-[calc(100%-16rem)] h-16 bg-surface dark:bg-surface-dim border-b border-surface-variant flex justify-between items-center px-gutter z-10">
+<div class="flex items-center">
+<h2 class="text-title-lg font-title-lg text-on-surface font-semibold">Superfine Manufacturing</h2>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden md:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="pl-10 pr-4 py-2 border border-surface-variant rounded-full bg-surface-container-low text-body-md focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary-container transition-all" placeholder="Search..." type="text">
+</div>
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors focus:outline-none focus:ring-2 focus:ring-primary/20 rounded-full">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors focus:outline-none focus:ring-2 focus:ring-primary/20 rounded-full">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 mt-16 p-container-margin w-full min-h-[calc(1024px-4rem)] flex flex-col md:flex-row gap-gutter" data-stitch-vh="min-h-[calc(1024px-4rem)]===min-h-[calc(100vh-4rem)]">
+<!-- Left/Center Column: Data Area -->
+<div class="flex-1 flex flex-col gap-stack-md">
+<!-- Page Header & Search -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-2">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Material Requests</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Manage and track your submitted forms.</p>
+</div>
+<div class="w-full md:w-96 relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 transform -translate-y-1/2 text-outline">search</span>
+<input class="w-full h-10 pl-10 pr-4 border border-surface-container-highest rounded bg-surface-container-lowest text-on-surface font-body-md input-focus transition-all" placeholder="Search MRF ID, Requester, or Item..." type="text">
+</div>
+</div>
+<!-- Filters -->
+<div class="flex flex-wrap gap-2 mb-2 border-b border-surface-container-highest pb-2">
+<button class="px-4 py-1.5 rounded-full border border-primary-container bg-primary-container text-on-primary font-label-md text-label-md transition-colors">All Requests</button>
+<button class="px-4 py-1.5 rounded-full border border-surface-container-highest bg-surface-container-lowest text-on-surface hover:bg-surface-container-low font-label-md text-label-md transition-colors">AC</button>
+<button class="px-4 py-1.5 rounded-full border border-surface-container-highest bg-surface-container-lowest text-on-surface hover:bg-surface-container-low font-label-md text-label-md transition-colors">Plumbing</button>
+<button class="px-4 py-1.5 rounded-full border border-surface-container-highest bg-surface-container-lowest text-on-surface hover:bg-surface-container-low font-label-md text-label-md transition-colors">Electrical</button>
+</div>
+<!-- Bento/Grid of MRF Cards -->
+<div class="grid grid-cols-1 xl:grid-cols-2 gap-stack-md pb-8">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest rounded-xl card-shadow card-hover border border-surface-container-highest overflow-hidden flex flex-col cursor-pointer">
+<div class="p-4 border-b border-surface-container-highest flex justify-between items-start bg-surface-bright"><div><div class="flex items-center gap-2 mb-1"><span class="font-title-lg text-title-lg text-on-surface">MRF-2023-1042</span></div><div class="font-label-md text-label-md text-on-surface-variant">Electrical Dept</div></div><div class="flex flex-col items-end gap-2"><span class="font-label-md text-label-md text-on-surface-variant">Oct 24, 2023</span><div class="flex flex-col items-end gap-1"><div class="relative flex items-center gap-1"><div class="absolute top-1/2 left-0 w-full h-[2px] -translate-y-1/2 bg-outline-variant"></div><div class="relative w-2 h-2 rounded-full bg-primary-container z-10"></div><div class="relative w-2 h-2 rounded-full border border-outline bg-surface-bright z-10"></div><div class="relative w-2 h-2 rounded-full border border-outline bg-surface-bright z-10"></div><div class="relative w-2 h-2 rounded-full border border-outline bg-surface-bright z-10"></div></div><span class="text-[10px] font-bold text-primary uppercase tracking-tight">At Engr Stage</span></div></div></div>
+<div class="p-4 flex-1 flex flex-col gap-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-outline" style="font-size: 16px;">person</span>
+<span class="font-body-md text-body-md text-on-surface">Requested by: <strong>Sarah Jenkins</strong></span>
+</div>
+<div class="font-body-md text-body-md text-on-surface-variant border-l-2 border-primary-container pl-3 ml-1 bg-surface-container-low p-2 rounded-r line-clamp-2" data-stitch-orig-opacity="0">15x Heavy Duty Conduit Pipes, 500m Copper Wiring, +2 more</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest rounded-xl card-shadow card-hover border border-surface-container-highest overflow-hidden flex flex-col cursor-pointer">
+<div class="p-4 border-b border-surface-container-highest flex justify-between items-start bg-surface-bright"><div><div class="flex items-center gap-2 mb-1"><span class="font-title-lg text-title-lg text-on-surface">MRF-2023-1041</span></div><div class="font-label-md text-label-md text-on-surface-variant">AC Dept</div></div><div class="flex flex-col items-end gap-2"><span class="font-label-md text-label-md text-on-surface-variant">Oct 23, 2023</span><div class="flex flex-col items-end gap-1"><div class="relative flex items-center gap-1"><div class="absolute top-1/2 left-0 w-full h-[2px] -translate-y-1/2 bg-outline-variant"><div class="h-full bg-primary-container" style="width: 33%"></div></div><div class="relative w-2 h-2 rounded-full bg-primary-container z-10"></div><div class="relative w-2 h-2 rounded-full bg-primary-container z-10"></div><div class="relative w-2 h-2 rounded-full border border-outline bg-surface-bright z-10"></div><div class="relative w-2 h-2 rounded-full border border-outline bg-surface-bright z-10"></div></div><span class="text-[10px] font-bold text-primary uppercase tracking-tight">At Mgr Stage</span></div></div></div>
+<div class="p-4 flex-1 flex flex-col gap-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-outline" style="font-size: 16px;">person</span>
+<span class="font-body-md text-body-md text-on-surface">Requested by: <strong>Michael Chen</strong></span>
+</div>
+<div class="font-body-md text-body-md text-on-surface-variant border-l-2 border-primary-container pl-3 ml-1 bg-surface-container-low p-2 rounded-r line-clamp-2" data-stitch-orig-opacity="0">2x Compressors (Industrial), 10x Freon Canisters, +2 more</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest rounded-xl card-shadow card-hover border border-surface-container-highest overflow-hidden flex flex-col cursor-pointer">
+<div class="p-4 border-b border-surface-container-highest flex justify-between items-start bg-surface-bright"><div><div class="flex items-center gap-2 mb-1"><span class="font-title-lg text-title-lg text-on-surface">MRF-2023-1039</span></div><div class="font-label-md text-label-md text-on-surface-variant">Plumbing Dept</div></div><div class="flex flex-col items-end gap-2"><span class="font-label-md text-label-md text-on-surface-variant">Oct 21, 2023</span><div class="flex flex-col items-end gap-1"><div class="relative flex items-center gap-1"><div class="absolute top-1/2 left-0 w-full h-[2px] -translate-y-1/2 bg-tertiary"></div><div class="relative w-2 h-2 rounded-full bg-primary-container z-10"></div><div class="relative w-2 h-2 rounded-full bg-primary-container z-10"></div><div class="relative w-2 h-2 rounded-full bg-primary-container z-10"></div><div class="relative w-2 h-2 rounded-full bg-primary-container z-10"></div></div><span class="text-[10px] font-bold text-tertiary uppercase tracking-tight">Approved</span></div></div></div>
+<div class="p-4 flex-1 flex flex-col gap-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-outline" style="font-size: 16px;">person</span>
+<span class="font-body-md text-body-md text-on-surface">Requested by: <strong>David Rodriguez</strong></span>
+</div>
+<div class="font-body-md text-body-md text-on-surface-variant border-l-2 border-outline-variant pl-3 ml-1 bg-surface-container-low p-2 rounded-r opacity-80 line-clamp-2" data-stitch-orig-opacity="0">50x PVC Joints (T-shape), 100m PVC Piping (4 inch), +1 more</div>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="bg-surface-container-lowest rounded-xl card-shadow card-hover border border-surface-container-highest overflow-hidden flex flex-col cursor-pointer">
+<div class="p-4 border-b border-surface-container-highest flex justify-between items-start bg-surface-bright"><div><div class="flex items-center gap-2 mb-1"><span class="font-title-lg text-title-lg text-on-surface">MRF-2023-1038</span></div><div class="font-label-md text-label-md text-on-surface-variant">Electrical Dept</div></div><div class="flex flex-col items-end gap-2"><span class="font-label-md text-label-md text-on-surface-variant">Oct 20, 2023</span><div class="flex flex-col items-end gap-1"><div class="relative flex items-center gap-1"><div class="absolute top-1/2 left-0 w-full h-[2px] -translate-y-1/2 bg-outline-variant"><div class="h-full bg-primary-container" style="width: 66%"></div></div><div class="relative w-2 h-2 rounded-full bg-primary-container z-10"></div><div class="relative w-2 h-2 rounded-full bg-primary-container z-10"></div><div class="relative w-2 h-2 rounded-full bg-primary-container z-10"></div><div class="relative w-2 h-2 rounded-full border border-outline bg-surface-bright z-10"></div></div><span class="text-[10px] font-bold text-primary uppercase tracking-tight">At Admin Stage</span></div></div></div>
+<div class="p-4 flex-1 flex flex-col gap-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-outline" style="font-size: 16px;">person</span>
+<span class="font-body-md text-body-md text-on-surface">Requested by: <strong>Sarah Jenkins</strong></span>
+</div>
+<div class="font-body-md text-body-md text-on-surface-variant border-l-2 border-primary-container pl-3 ml-1 bg-surface-container-low p-2 rounded-r line-clamp-2" data-stitch-orig-opacity="0">20x LED High Bay Lights, 50x Switch plates, +1 more</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Quick Actions & Admin (Hidden on small mobile, visible on md+) -->
+<div class="w-full md:w-72 lg:w-80 flex flex-col gap-stack-md pb-8">
+<!-- Quick Actions Panel -->
+<div class="bg-surface-container-lowest rounded-xl border border-surface-container-highest p-4 card-shadow">
+<h3 class="font-title-lg text-title-lg text-on-surface mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container">bolt</span>
+                    Quick Actions
+                </h3>
+<div class="flex flex-col gap-3">
+<button class="w-full h-10 bg-primary-container text-on-primary hover:bg-primary transition-colors rounded font-title-lg text-body-md flex items-center justify-center gap-2 shadow-sm active:scale-95">
+<span class="material-symbols-outlined" style="font-size: 20px;">add_circle</span>
+                        Create a Form
+                    </button>
+<button class="w-full h-10 bg-surface-container-lowest border-2 border-primary-container text-primary-container hover:bg-surface-container-low transition-colors rounded font-title-lg text-body-md flex items-center justify-center gap-2 active:scale-95">
+<span class="material-symbols-outlined" style="font-size: 20px;">task_alt</span>
+                        Go to Approvals
+                    </button>
+</div>
+</div>
+<!-- Admin Area Panel -->
+<div class="bg-surface-container-lowest rounded-xl border border-surface-container-highest p-4 card-shadow">
+<h3 class="font-title-lg text-title-lg text-on-surface mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-outline">admin_panel_settings</span>
+                    Administration
+                </h3>
+<ul class="flex flex-col gap-1">
+<li class>
+<a class="flex items-center justify-between p-2 hover:bg-surface-container-low rounded transition-colors group" href="#">
+<div class="flex items-center gap-2 text-on-surface-variant group-hover:text-primary-container transition-colors">
+<span class="material-symbols-outlined" style="font-size: 18px;">manage_accounts</span>
+<span class="font-body-md text-body-md">User Management</span>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-primary-container" style="font-size: 16px;">chevron_right</span>
+</a>
+</li>
+<li class>
+<a class="flex items-center justify-between p-2 hover:bg-surface-container-low rounded transition-colors group" href="#">
+<div class="flex items-center gap-2 text-on-surface-variant group-hover:text-primary-container transition-colors">
+<span class="material-symbols-outlined" style="font-size: 18px;">history</span>
+<span class="font-body-md text-body-md">Audit Logs</span>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-primary-container" style="font-size: 16px;">chevron_right</span>
+</a>
+</li>
+</ul>
+</div>
+<!-- Statistics Mini-Card -->
+<div class="bg-surface-container-low rounded-xl border border-surface-container-highest p-4 mt-auto">
+<h4 class="font-label-md text-label-md text-on-surface-variant mb-3 uppercase tracking-wider">This Week&#39;s Activity</h4>
+<div class="grid grid-cols-2 gap-2">
+<div class="bg-surface-container-lowest p-2 rounded border border-surface-container-highest flex flex-col items-center">
+<span class="font-display-lg text-headline-md text-on-surface">12</span>
+<span class="font-label-md text-[10px] text-on-surface-variant">Submitted</span>
+</div>
+<div class="bg-surface-container-lowest p-2 rounded border border-surface-container-highest flex flex-col items-center">
+<span class="font-display-lg text-headline-md text-primary-container">5</span>
+<span class="font-label-md text-[10px] text-on-surface-variant">Pending</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>
