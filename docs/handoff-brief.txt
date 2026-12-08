@@ -1,0 +1,94 @@
+MRF: consolidated proposal
+The MRF is a future internal material-request and procurement portal, separate from the public KKP website. It remains a proposal—not an approved specification or implemented backend.
+
+The substantive discussion is in 
+Research Astro landing page fit
+, including your workflow-image submission and subsequent Google Sheets discussion.
+
+1. Business workflow
+The previous implementation proposal interpreted your workflow as:
+
+Supervisor submits an MRF.
+Engineer approves.
+Manager approves.
+Stock availability is checked and available quantities reserved.
+Fulfilment branches:
+Available stock: issue from inventory.
+Shortage: generate a draft purchase requisition (PR); the purchase executive prepares a purchase order (PO) for authorization.
+Partial availability: split fulfilment between stock and purchasing.
+Track receipts, stock issues, and deliveries as separate quantity movements.
+Close the MRF only when all required quantities have been delivered and acknowledged.
+Stock reservations were proposed to prevent different requests from allocating the same inventory. Automatically generated purchasing documents should remain drafts pending review, not automatically authorized orders.
+
+Evidence limitation: I recovered the earlier written interpretation, not the original workflow image itself.
+
+2. Proposed technical stack
+These were recommendations, not confirmed client or hosting decisions:
+
+Area	Previous proposal
+Backend	Laravel 13, PHP 8.4
+UI	Blade, Tailwind CSS 4, Alpine.js 3
+Database	MySQL 8.4
+Authentication	Session-based login
+Authorization	Roles, project permissions, server-enforced approvals
+Notifications	Database-backed queue and SMTP email
+Documents	Printable MRFs, PRs, POs, and delivery notes
+Hosting	Separate HTTPS subdomain on cPanel, PHP-FPM and cron
+The aim was to fit cPanel without requiring a Node.js server. Node would only build frontend assets locally or in CI. Exact versions and hosting capabilities still need validation before implementation.
+
+The public Astro website can remain static and independently deployed—either on cPanel or GitHub Pages—while the portal runs elsewhere.
+
+3. Google Sheets inventory
+Confirmed current practice: they maintain their stock register in Google Sheets.
+
+Your question was whether to retain Sheets as the source of truth or migrate inventory into a database. The recommendation was:
+
+Use the database as the authoritative inventory system once automated reservations begin; retain Sheets as a familiar reporting interface.
+
+The reason is concurrency: two requests can read the same available balance and both allocate it. Atomic Sheets updates do not make the entire read → check → reserve sequence transactional, especially alongside manual spreadsheet edits.
+
+Proposed migration
+Import item codes, units, warehouse locations, and opening balances.
+Reconcile balances with the stockist before cutover.
+Record receipts, issues, returns, and adjustments through the portal.
+Export balances, outstanding requests, and shortages to protected reporting tabs.
+Show a “last synced” timestamp.
+Retry failed exports without blocking operational work.
+The connector would use the Google Sheets API from Laravel, with a service account, batched requests, and retry handling. No additional Node service is needed.
+
+Gradual rollout alternative
+Stage	Portal responsibility	Inventory authority
+Initial pilot	Submission and approvals; indicative stock lookup	Sheets, with manual stockist confirmation
+Full workflow	Reservations, stock movements, purchasing and fulfilment	Database; Sheets becomes reporting output
+Unrestricted, two-way editing was not recommended because of conflict and reconciliation complexity. This recommendation has not yet been explicitly accepted.
+
+4. Architecture boundaries
+The existing handoff instructions and README.md establish that:
+
+MRF is outside the static website prototype’s scope.
+It needs authentication, durable storage, and trusted backend enforcement.
+Approval state must not live only in local storage or public-page JavaScript.
+The portal should maintain an audit history.
+Deployment planning must cover staging and backups.
+5. Decisions still outstanding
+Business rules
+
+Who authorizes POs, and are there value-based approval thresholds?
+Who confirms delivery and final acknowledgement?
+How should rejection, amendment, resubmission, and cancellation work?
+What are the exact project/company access boundaries?
+How are partial deliveries, returns, substitutions, and outstanding quantities handled?
+Inventory
+
+Will staff accept database-authoritative inventory?
+What columns, formulas, identifiers, and movement records exist in the current sheet?
+How many warehouses or stock locations are involved?
+Who reconciles opening balances and approves adjustments?
+Hosting
+
+Does the provider support the required PHP/database versions, cron, email, and queue execution?
+What subdomain, backup arrangement, and deployment process will be used?
+6. Documentation gap
+The earlier session reported creating an implementation-draft document and updating handoff links. That document is absent from the current checkout, and the current README.md contains only the broader backend guidance. The detailed proposal above was recovered from session history, not from an existing specification.
+
+Bottom line: the working direction is a separate Laravel portal, phased approvals-to-inventory rollout, database-backed stock reservations, and optional Sheets reporting. The next concrete input is a representative stock-register sheet plus confirmation of the approval and fulfilment rules.
