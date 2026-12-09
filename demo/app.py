@@ -1050,8 +1050,8 @@ def workspace_page(db, path, role):
         ))
     return (
         "Dashboard",
-        page_heading("Dashboard")
-        + f'<div class="dashboard-overview"><div class="route-grid">{cards}</div>{weekly_activity(db)}</div>'
+        f'<div class="dashboard-heading"><h1>Dashboard</h1>{weekly_activity(db)}</div>'
+        + f'<div class="route-grid">{cards}</div>'
         + dashboard_followups(db, role) + personal,
     )
 

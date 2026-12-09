@@ -27,6 +27,29 @@ python3 demo/app.py --db /tmp/mrf-walkthrough-2.sqlite3
 
 Use `--port 8001` if the default port is occupied. The demo uses one sample warehouse and whole-unit quantities. Roles are simulated. POs stay inside the demo, and inventory starts from sample data. The stock register import and production access rules can be decided after the walkthrough.
 
+## GitHub Pages demo
+
+The Pages build runs the same Python workflow and SQLite database inside the visitor’s browser using Pyodide. Each browser profile starts with sample requests. Progress survives refreshes and role switches in that profile. Clearing the site’s browser data starts a new walkthrough. The first visit downloads the browser runtime with the app assets.
+
+To publish from this repository:
+
+1. In **Settings → Pages → Build and deployment**, select **GitHub Actions** as the source.
+2. Push the demo or its workflow to `dev`. The **Deploy MRF demo to Pages** workflow builds and deploys that branch. In **Settings → Environments → github-pages**, allow deployments from `dev`.
+3. Open the URL reported by the successful deployment. With the default project domain, the address is `https://abeljoby.github.io/mrf/`.
+
+The KKP website uses a separate project site at `https://abeljoby.github.io/kkp/`. Each repository has its own Pages settings, deployment workflow and URL.
+
+For a future custom domain, set `mrf.kkpgroup.ae` in the MRF repository’s **Settings → Pages → Custom domain**, then create a DNS `CNAME` named `mrf` pointing to `abeljoby.github.io`. Enable **Enforce HTTPS** when the certificate is ready. Configure the main website’s domain separately in the KKP repository. A new hostname starts a fresh browser-local MRF demo. [GitHub custom domain instructions](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)
+
+To preview the same artifact locally, run:
+
+```sh
+python3 demo/pages/build.py
+python3 -m http.server 8001 --bind 127.0.0.1 --directory demo/dist
+```
+
+Open [the static preview](http://127.0.0.1:8001/). The build downloads checksum-pinned runtime files into the ignored `demo/dist/` folder. The deployment contains application code and sample seed data. The server demo’s SQLite file stays in `demo/data/`. Routes use URL fragments so deep links and refreshes work under the repository path.
+
 ## Project layout
 
 - [Demo application](demo/app.py) contains the server, workflow rules, and page rendering.
