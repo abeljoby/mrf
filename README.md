@@ -12,6 +12,8 @@ The **Dashboard** links to the approval inbox, inventory register, purchasing, s
 
 ## Walkthrough
 
+Choose **Start walkthrough** on your first visit for guided prompts on MRF-0001, or **Explore on my own** for one-time page tips. Use **Support → Restart walkthrough** to resume guidance on the existing request. The tour uses the wording in [walkthrough-copy.md](demo/data/walkthrough-copy.md).
+
 1. As **Engineer**, approve MRF-0001 for complaint CMP-1042 at Marina Tower. Switch to **Manager** and approve again.
 2. Inspect the split. The request needs 10 air filters, two LED drivers and one pressure valve. Stock covers six filters and both drivers. Four filters and the valve appear on draft PR-0001.
 3. Switch to **Stockist**. Release the available quantities and set a delivery date. Open DN-0001 to view or print it. Switch to **Supervisor** and acknowledge the delivery. The request remains open.

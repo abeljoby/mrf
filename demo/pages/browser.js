@@ -70,6 +70,7 @@ function show(result) {
   document.body.replaceChildren(...page.body.childNodes);
   if (picker) initMaterialPicker();
   window.scrollTo(0, 0);
+  window.dispatchEvent(new Event("mrf:render"));
 }
 
 function reportError(error) {

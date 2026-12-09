@@ -37,7 +37,7 @@ def build(output):
 
     with ThreadPoolExecutor() as pool:
         list(pool.map(download, RUNTIME))
-    for source in (PAGES / "index.html", PAGES / "browser.js", PAGES / "bridge.py",
+    for source in (DEMO / "data" / "walkthrough-copy.md", PAGES / "index.html", PAGES / "browser.js", PAGES / "bridge.py",
                    PAGES / "pyodide-license.txt", DEMO / "app.py",
                    *(DEMO / "static").iterdir()):
         if source.is_file():

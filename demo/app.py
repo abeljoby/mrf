@@ -328,9 +328,10 @@ def table(headers, rows):
     return f'<div class="table-wrap"><table><thead><tr>{header}</tr></thead><tbody>{body}</tbody></table></div>'
 
 
-def panel(title, content, extra=""):
+def panel(title, content, extra="", guide=""):
     symbol = {"Additional Notes":"note_alt","Approval Workflow":"workflow"}.get(title)
-    return f'<section class="panel"><div class="panel-title"><h2>{icon(symbol) if symbol else ""}{h(title)}</h2>{extra}</div>{content}</section>'
+    anchor = f' data-guide="{h(guide)}"' if guide else ""
+    return f'<section class="panel"{anchor}><div class="panel-title"><h2>{icon(symbol) if symbol else ""}{h(title)}</h2>{extra}</div>{content}</section>'
 
 
 def post_form(path, role, action, content, classes="action-form"):
@@ -388,7 +389,7 @@ def layout(title, path, role, content, error=""):
     )
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>{h(title)} | Superfine</title>
-<link rel="stylesheet" href="/style.css"></head><body class="{'detail-page' if detail else ''}">
+<link rel="stylesheet" href="/style.css"><script defer src="/walkthrough.js"></script></head><body class="{'detail-page' if detail else ''}">
 <a class="skip-link" href="#main">Skip to content</a><aside class="sidebar">
 <a class="brand" href="{h(url('/dashboard',role))}"><span class="brand-mark">{icon("robot")}</span>
 <span><strong>Superfine</strong><small>MRF Portal</small></span></a>
@@ -400,7 +401,7 @@ def layout(title, path, role, content, error=""):
 <a class="icon-link" aria-label="Settings" href="{h(url('/settings',role))}">{icon("settings")}</a>
 <details class="profile"><summary aria-label="Demo role: {h(role)}" title="Switch demo role">
 <img src="/profile.png" alt="" width="32" height="32"></summary><div><small>Demo role</small>{roles}</div></details>
-</header><main id="main">{notice}{content}</main></div></body></html>"""
+</header><main id="main" data-page="{h(path)}" data-role="{h(role)}">{notice}{content}</main></div></body></html>"""
 
 
 def item_name(line):
@@ -632,10 +633,10 @@ def stock_panel(path, role, lines):
     content = (table(("Item", "Allocated", "Ready to release", "Released"), rows)
                if rows else '<p class="empty">No quantities were allocated from stock.</p>')
     action = issue_action(path, role, lines, "stock")
-    return panel("Available from stock", content + (f'<div class="panel-action">{action}</div>' if action else ""))
+    return panel("Available from stock", content + (f'<div class="panel-action">{action}</div>' if action else ""), guide="stock")
 
 
-def purchase_panel(db, mrf, path, role, lines):
+def purchase_panel(db, mrf, path, role, lines, document_path=None):
     shortages = [line for line in lines if line["requested"] > line["stock"]]
     if not shortages:
         return panel("Unavailable at stock check", '<p class="empty">No purchase is needed.</p>')
@@ -650,10 +651,10 @@ def purchase_panel(db, mrf, path, role, lines):
         document = f'<p class="documents">{requisition} · Requisition | {order} · {h(po["supplier"])}</p>'
     actions = []
     if not po:
-        actions.append(form_for(path, role, "create_po",
+        actions.append(("order", form_for(path, role, "create_po",
                                 input_field("supplier", "Supplier", 'required maxlength="100"'),
                                 "Record purchase order") if role == "Purchase executive" else
-                       role_link(path, "Purchase executive", "Switch to Purchase executive"))
+                       role_link(document_path or path, "Purchase executive", "Switch to Purchase executive")))
     else:
         fields = ""
         for line in shortages:
@@ -661,13 +662,14 @@ def purchase_panel(db, mrf, path, role, lines):
             if pending:
                 fields += quantity_field(f"receive_{line['id']}", f"{line['name']} received", pending, pending)
         if fields:
-            actions.append(form_for(path, role, "receive", fields, "Record goods received") if role == "Stockist"
-                           else role_link(path, "Stockist", "Switch to Stockist to receive"))
+            actions.append(("receive", form_for(path, role, "receive", fields, "Record goods received") if role == "Stockist"
+                           else role_link(document_path or path, "Stockist", "Switch to Stockist to receive")))
         release = issue_action(path, role, shortages, "purchase")
         if release:
-            actions.append(release)
+            actions.append(("release", release))
     return panel("Unavailable at stock check", document + content + "".join(
-        f'<div class="panel-action">{action}</div>' for action in actions))
+        f'<div class="panel-action" data-guide="{step}">{action}</div>' for step, action in actions),
+        guide="purchase")
 
 
 def acknowledgement_action(note, path, role, switch_path):
@@ -680,8 +682,11 @@ def acknowledgement_action(note, path, role, switch_path):
     return role_link(switch_path, "Supervisor", "Switch to Supervisor to acknowledge")
 
 
-def show_deliveries(db, mrf, path, role):
-    notes = list(db.execute("SELECT * FROM notes WHERE mrf = ? ORDER BY id", (mrf,)))
+def show_deliveries(db, mrf, path, role, outstanding):
+    notes = db.execute("""
+        SELECT n.*, SUM(nl.quantity) quantity FROM notes n JOIN note_lines nl ON nl.note = n.id
+        WHERE n.mrf = ? GROUP BY n.id ORDER BY n.id
+    """, (mrf,)).fetchall()
     if not notes:
         return panel("Delivery notes", '<p class="empty">Delivery notes appear when items are released.</p>')
     cards = []
@@ -689,7 +694,7 @@ def show_deliveries(db, mrf, path, role):
         note_path = h(url(f"/note/{note['id']}", role))
         headline = f'<a href="{note_path}">{ref("DN", note["id"])}</a> · {h(note["scheduled"])}'
         action = acknowledgement_action(note, path, role, path)
-        cards.append(f'<div class="delivery"><strong>{headline}</strong>{action}</div>')
+        cards.append(f'<div class="delivery" data-final="{int(note["quantity"] == outstanding)}" data-pending="{int(note["recipient"] is None)}"><strong>{headline}</strong>{action}</div>')
     return panel("Delivery notes", "".join(cards))
 
 
@@ -748,7 +753,7 @@ def show_mrf(db, req, role, stock_tab=False):
         "Requested Materials",
         table(("Item / Description", "SKU / Code", "Qty", "Unit", "Est. Cost"), rows)
         + f'<div class="total">Total Estimated Cost: <b>{money(total)}</b></div>',
-        f'<span class="count">{len(lines)} Items</span>',
+        f'<span class="count">{len(lines)} Items</span>', guide="materials",
     )
     content += panel(
         "Additional Notes", f'<p class="remarks">{h(detail("remarks") or "No additional notes.")}</p>'
@@ -761,7 +766,8 @@ def show_mrf(db, req, role, stock_tab=False):
         stock += panel(
             "Delivery Progress", table(("Item", "Requested", "Acknowledged", "Outstanding"), rows)
         )
-        stock += show_deliveries(db, mrf, stock_path, role)
+        outstanding = sum(line["requested"] - line["delivered"] for line in lines)
+        stock += show_deliveries(db, mrf, stock_path, role, outstanding)
     else:
         stock = panel("Stock & delivery", '<p class="empty">Stock availability is checked after manager approval.</p>')
     tabs = "".join(
@@ -811,8 +817,10 @@ def show_mrf(db, req, role, stock_tab=False):
         f'<li><strong>{h(e["event"])}</strong><small>{h(e["actor"])} · {h(e["at"])} UTC</small></li>'
         for e in history
     )
+    sample_quantities = {line["code"]: line["requested"] for line in lines} == {"HV-101": 10, "EL-204": 2, "PL-302": 1}
+    sample_split = sample_quantities and {line["code"]: line["stock"] for line in lines} == {"HV-101": 6, "EL-204": 2, "PL-302": 0}
     return (
-        head + f'<div class="detail-grid"><div class="detail-content"><nav class="mrf-tabs" aria-label="Request sections">{tabs}</nav>'
+        head + f'<div class="detail-grid" data-stage="{h(status)}" data-sample-quantities="{int(sample_quantities)}" data-sample-split="{int(sample_split)}"><div class="detail-content"><nav class="mrf-tabs" aria-label="Request sections">{tabs}</nav>'
         f'<section class="mrf-section" aria-label="Request details"{request_hidden}>{summary}{content}</section>'
         f'<section class="mrf-section" aria-label="Stock and delivery"{stock_hidden}>{stock}</section></div>'
         f'<aside class="detail-aside">{workflow}{panel("Activity",f"<ol class=activity>{events}</ol>")}</aside></div>'
@@ -834,9 +842,11 @@ def show_note(db, note, role):
         (note["id"],),
     )
     note_path = "/note/" + str(note["id"])
+    remaining = sum(line["requested"] - line["delivered"] for line in db.execute(LINE_PROGRESS, (mrf,)))
+    note_quantity = db.execute("SELECT SUM(quantity) FROM note_lines WHERE note=?", (note["id"],)).fetchone()[0]
     print_button = '<button class="print-button" type="button" onclick="window.print()">Print note</button>'
     return (
-        f"""<div class="page-head"><div><p class="eyebrow">Delivery note</p>
+        f"""<div class="page-head" data-note-mrf="{mrf}" data-final="{int(remaining == note_quantity)}" data-pending="{int(note["recipient"] is None)}"><div><p class="eyebrow">Delivery note</p>
 <h1>{ref("DN", note["id"])}</h1></div>{print_button}</div>
 <div class="summary">
 <div><span>Request</span><a href="{h(url(f"/mrf/{mrf}/stock", role))}">{ref("MRF", mrf)}</a></div>
@@ -995,7 +1005,7 @@ def dashboard_followups(db, role):
 <a class="button outline" href="{h(url(target, role))}">{h(action)}</a></article>''')
     content = (f'<div class="followup-grid">{"".join(cards)}</div>' if cards else
                '<p class="empty">No action items for this role.</p>')
-    return panel("My action items", content, f'<span class="count">{h(role)}</span>')
+    return panel("My action items", content, f'<span class="count">{h(role)}</span>', guide="tasks")
 
 
 def workspace_page(db, path, role):
@@ -1014,7 +1024,8 @@ def workspace_page(db, path, role):
             '<ol class="guide"><li>Submit a complaint number, site and material quantities as Supervisor.</li>'
             "<li>Approve as Engineer, then as Manager. Manager approval reserves available stock and creates a draft requisition for shortages.</li>"
             "<li>Release available stock as Stockist. Use Purchasing to record a supplier PO as Purchase executive and receive goods as Stockist.</li>"
-            "<li>Release received items and acknowledge each delivery as Supervisor. The request closes when all quantities are acknowledged.</li></ol>",
+            '<li>Release received items and acknowledge each delivery as Supervisor. The request closes when all quantities are acknowledged.</li></ol>'
+            '<div class="panel-action"><button type="button" data-guide="restart">Restart walkthrough</button></div>',
         )
     if path in ("/audit", "/notifications"):
         title = "Audit Logs" if path == "/audit" else "Notifications"
@@ -1047,7 +1058,7 @@ def workspace_page(db, path, role):
         personal = panel("My Material Requests", (
             f'<div class="request-grid personal-requests">{cards_for_supervisor}</div>'
             if cards_for_supervisor else '<p class="empty">You haven’t submitted any material requests yet.</p>'
-        ))
+        ), guide="mine")
     return (
         "Dashboard",
         f'<div class="dashboard-heading"><h1>Dashboard</h1>{weekly_activity(db)}</div>'
@@ -1070,7 +1081,7 @@ def purchase_document(db, key, kind, role):
         f'<div class="page-head"><div><small>{"Purchase order" if kind=="po" else "Purchase requisition"}</small><h1>{title}</h1></div>'
         f'<button class="secondary print-button" onclick="window.print()">{icon("print")}Print</button></div>'
         + summary
-        + purchase_panel(db, key, path, role, lines)
+        + purchase_panel(db, key, path, role, lines, document_path=f"/{kind}/{key}")
     )
 
 
@@ -1168,8 +1179,10 @@ class DemoHandler(BaseHTTPRequestHandler):
             self.respond((ROOT / "static" / path[1:]).read_bytes(), mime)
         elif path == "/style.css":
             self.respond((ROOT / "static" / "style.css").read_text(encoding="utf-8"), "text/css")
-        elif path == "/materials.js":
-            self.respond((ROOT / "static" / "materials.js").read_text(encoding="utf-8"), "text/javascript")
+        elif path == "/walkthrough-copy.md":
+            self.respond((ROOT / "data" / "walkthrough-copy.md").read_text(encoding="utf-8"), "text/plain")
+        elif path in ("/materials.js", "/walkthrough.js"):
+            self.respond((ROOT / "static" / path[1:]).read_text(encoding="utf-8"), "text/javascript")
         else:
             self.render(path, role)
 
