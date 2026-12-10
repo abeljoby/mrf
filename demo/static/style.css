@@ -227,5 +227,4 @@ th { background: var(--surface); }
 .tour-welcome p, .tour-coach p { margin: .6rem 0 1rem; color: var(--muted); }
 .tour-controls { display: flex; flex-wrap: wrap; justify-content: end; gap: .5rem; }
 .tour-highlight { outline: 2px solid var(--brand); outline-offset: 3px; }
-.tour-guided { padding-bottom: 12rem; }
-@media print { .tour-welcome, .tour-coach, .tour-welcome::backdrop { display: none; } .tour-highlight { outline: none; } .tour-guided { padding-bottom: 0; } }
+@media print { .tour-welcome, .tour-coach, .tour-welcome::backdrop { display: none; } .tour-highlight { outline: none; } }

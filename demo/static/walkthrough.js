@@ -21,7 +21,6 @@
     target = null;
     overlay?.remove();
     overlay = null;
-    document.body.classList.remove("tour-guided");
   }
   function dismiss() {
     const previousTarget = target;
@@ -114,9 +113,15 @@
     }
     target = anchor || $("main h1");
     target.classList.add("tour-highlight");
-    document.body.classList.add("tour-guided");
     const rect = target.getBoundingClientRect();
-    if (rect.top < 70 || rect.top > innerHeight * 0.65) target.scrollIntoView({ block: "center" });
+    const header = $(".top");
+    const visibleTop = header && getComputedStyle(header).position === "sticky"
+      ? Math.max(0, header.getBoundingClientRect().bottom) : 0;
+    if (rect.bottom <= visibleTop || rect.top >= innerHeight) {
+      target.scrollIntoView({ block: "nearest" });
+      const top = target.getBoundingClientRect().top;
+      if (top < visibleTop) window.scrollBy(0, top - visibleTop - 8);
+    }
     position();
     if (state.mode === "guided") {
       const control = target.matches("a, button, input") ? target : target.querySelector("a, input:not([type=hidden]), button");

@@ -1,7 +1,7 @@
 ---
-name: 'Superfine Digital Standard'
+name: 'Beam Digital Standard'
 description: 'Migrated visual design tokens and aesthetic guidelines deterministically extracted from legacy Hatter project.'
-title: 'Superfine Digital Standard'
+title: 'Beam Digital Standard'
 version: 1.0.0
 generated: true
 colors:

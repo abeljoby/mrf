@@ -14,9 +14,14 @@ async function readFile(name) {
   return response.text();
 }
 
-function openStorage() {
+async function openStorage() {
+  const scope = new URL(".", import.meta.url).pathname;
+  // Returning visitors may already have requests saved under the original database name.
+  const legacyName = `superfine-mrf:${scope}`;
+  const databases = await indexedDB.databases?.();
+  const name = !databases || databases.some(db => db.name === legacyName) ? legacyName : `beam-mrf:${scope}`;
   return new Promise((resolve, reject) => {
-    const request = indexedDB.open(`superfine-mrf:${new URL(".", import.meta.url).pathname}`, 1);
+    const request = indexedDB.open(name, 1);
     request.onupgradeneeded = () => request.result.createObjectStore("demo");
     request.onsuccess = () => resolve(request.result);
     request.onerror = () => reject(request.error);
@@ -54,7 +59,7 @@ function runRequest(path, form) {
 
 function show(result) {
   const page = new DOMParser().parseFromString(result.html, "text/html");
-  document.title = page.title || "Superfine MRF Portal";
+  document.title = page.title || "Beam MRF Portal";
   const picker = page.querySelector('script[src="/materials.js"]');
   picker?.remove();
   for (const element of page.querySelectorAll('a[href^="/"]')) {

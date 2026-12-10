@@ -388,11 +388,11 @@ def layout(title, path, role, content, error=""):
         for choice in ROLES
     )
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>{h(title)} | Superfine</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>{h(title)} | Beam</title>
 <link rel="stylesheet" href="/style.css"><script defer src="/walkthrough.js"></script></head><body class="{'detail-page' if detail else ''}">
 <a class="skip-link" href="#main">Skip to content</a><aside class="sidebar">
 <a class="brand" href="{h(url('/dashboard',role))}"><span class="brand-mark">{icon("robot")}</span>
-<span><strong>Superfine</strong><small>MRF Portal</small></span></a>
+<span><strong>Beam</strong><small>MRF Portal</small></span></a>
 <a class="button new-request" href="{h(url('/new','Supervisor'))}">{icon("add")}New Request</a>
 <nav aria-label="Workspace">{links}</nav><nav class="utilities" aria-label="Help and preferences">
 {nav_link("/settings",role,"Settings","settings",current)}{nav_link("/support",role,"Support","help",current)}</nav></aside>
