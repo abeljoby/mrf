@@ -389,8 +389,8 @@ def layout(title, path, role, content, error=""):
     )
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>{h(title)} | Beam</title>
-<link rel="stylesheet" href="/style.css"><script defer src="/walkthrough.js"></script></head><body class="{'detail-page' if detail else ''}">
-<a class="skip-link" href="#main">Skip to content</a><aside class="sidebar">
+<link rel="stylesheet" href="/style.css"><script defer src="/shell.js"></script><script defer src="/walkthrough.js"></script></head><body class="{'detail-page' if detail else ''}">
+<div class="app-viewport"><a class="skip-link" href="#main">Skip to content</a><aside class="sidebar">
 <a class="brand" href="{h(url('/dashboard',role))}"><span class="brand-mark">{icon("robot")}</span>
 <span><strong>Beam</strong><small>MRF Portal</small></span></a>
 <a class="button new-request" href="{h(url('/new','Supervisor'))}">{icon("add")}New Request</a>
@@ -401,7 +401,7 @@ def layout(title, path, role, content, error=""):
 <a class="icon-link" aria-label="Settings" href="{h(url('/settings',role))}">{icon("settings")}</a>
 <details class="profile"><summary aria-label="Demo role: {h(role)}" title="Switch demo role">
 <img src="/profile.png" alt="" width="32" height="32"></summary><div><small>Demo role</small>{roles}</div></details>
-</header><main id="main" data-page="{h(path)}" data-role="{h(role)}">{notice}{content}</main></div></body></html>"""
+</header><main id="main" data-page="{h(path)}" data-role="{h(role)}">{notice}{content}</main></div></div></body></html>"""
 
 
 def item_name(line):
@@ -946,8 +946,12 @@ def queue_page(db, path, role):
                             ", ".join(pending) or "Received",
                         )
                     )
+    breadcrumb = ""
+    if path in ("/release", "/purchasing", "/deliveries"):
+        breadcrumb = (f'<nav aria-label="Breadcrumb"><a class="back" href="{h(url("/inventory", role))}">'
+                      f'{icon("back")}Back to Inventory</a></nav>')
     return title, (
-        page_heading(title)
+        breadcrumb + page_heading(title)
         + panel(title, table(headers, rows) if rows else '<p class="empty">No records at this stage.</p>')
     )
 
@@ -1181,7 +1185,7 @@ class DemoHandler(BaseHTTPRequestHandler):
             self.respond((ROOT / "static" / "style.css").read_text(encoding="utf-8"), "text/css")
         elif path == "/walkthrough-copy.md":
             self.respond((ROOT / "data" / "walkthrough-copy.md").read_text(encoding="utf-8"), "text/plain")
-        elif path in ("/materials.js", "/walkthrough.js"):
+        elif path in ("/materials.js", "/walkthrough.js", "/shell.js"):
             self.respond((ROOT / "static" / path[1:]).read_text(encoding="utf-8"), "text/javascript")
         else:
             self.render(path, role)

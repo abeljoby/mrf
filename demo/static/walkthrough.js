@@ -6,7 +6,7 @@
   const $ = selector => document.querySelector(selector);
   const hook = name => $(`[data-guide="${name}"]`);
   let state = { mode: "new", seen: [], quantities: false };
-  let overlay, target, frame;
+  let overlay, target;
   try { Object.assign(state, JSON.parse(localStorage.getItem(key) || "{}")); } catch {}
   function save() {
     try { localStorage.setItem(key, JSON.stringify(state)); } catch {}
@@ -16,7 +16,6 @@
     save();
   }
   function remove() {
-    cancelAnimationFrame(frame);
     target?.classList.remove("tour-highlight");
     target = null;
     overlay?.remove();
@@ -56,29 +55,6 @@
     control.addEventListener("click", action);
     return control;
   }
-  function position() {
-    if (!target || !overlay?.isConnected) return;
-    const t = target.getBoundingClientRect();
-    const box = overlay.getBoundingClientRect();
-    const gap = 10;
-    const clamp = (n, min, max) => Math.max(min, Math.min(n, max));
-    let left = t.left, top = t.bottom + gap;
-    if (left + t.width + box.width + 2 * gap <= innerWidth) {
-      left = t.right + gap;
-      top = t.top;
-    } else if (t.left >= box.width + 2 * gap) {
-      left = t.left - box.width - gap;
-      top = t.top;
-    } else if (top + box.height > innerHeight && t.top > box.height + gap) {
-      top = t.top - box.height - gap;
-    }
-    overlay.style.left = clamp(left, gap, innerWidth - box.width - gap) + "px";
-    overlay.style.top = clamp(top, gap, innerHeight - box.height - gap) + "px";
-  }
-  function reposition() {
-    cancelAnimationFrame(frame);
-    frame = requestAnimationFrame(position);
-  }
   function prompt(id, anchor, controls, options = {}) {
     remove();
     const entry = copy.get(id);
@@ -117,12 +93,12 @@
     const header = $(".top");
     const visibleTop = header && getComputedStyle(header).position === "sticky"
       ? Math.max(0, header.getBoundingClientRect().bottom) : 0;
-    if (rect.bottom <= visibleTop || rect.top >= innerHeight) {
+    const viewport = $(".app-viewport");
+    if (rect.bottom <= visibleTop || rect.top >= viewport.getBoundingClientRect().bottom) {
       target.scrollIntoView({ block: "nearest" });
       const top = target.getBoundingClientRect().top;
-      if (top < visibleTop) window.scrollBy(0, top - visibleTop - 8);
+      if (top < visibleTop) viewport.scrollBy(0, top - visibleTop - 8);
     }
-    position();
     if (state.mode === "guided") {
       const control = target.matches("a, button, input") ? target : target.querySelector("a, input:not([type=hidden]), button");
       (control || footer.lastElementChild)?.focus({ preventScroll: true });
@@ -235,8 +211,6 @@
       if (state.mode === "guided") leave(); else remove();
     }
   });
-  window.addEventListener("scroll", reposition, { passive: true });
-  window.addEventListener("resize", reposition);
   window.addEventListener("mrf:render", render);
   window.addEventListener("pageshow", event => { if (event.persisted) {
     try { Object.assign(state, JSON.parse(localStorage.getItem(key))); } catch {}
