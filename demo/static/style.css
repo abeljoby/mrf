@@ -243,3 +243,11 @@ th { background: var(--surface); }
 .tour-controls { display: flex; flex-wrap: wrap; justify-content: end; gap: .5rem; }
 .tour-highlight { outline: 2px solid var(--brand); outline-offset: 3px; }
 @media print { .tour-welcome, .tour-coach, .tour-welcome::backdrop { display: none; } .tour-highlight { outline: none; } }
+
+.guidance-switch { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .75rem 1rem; cursor: pointer; }
+.guidance-switch + .guidance-switch { border-top: 1px solid var(--line); }
+.guidance-switch input[type=checkbox] { appearance: none; display: grid; align-items: center; width: 2.5rem; height: 1.5rem; padding: 2px; border-radius: 1rem; background: var(--muted); cursor: pointer; }
+.guidance-switch input[type=checkbox]:checked { background: var(--brand); }
+.guidance-switch input::after { content: ""; width: 1rem; height: 1rem; border-radius: 50%; background: white; }
+.guidance-switch input:checked::after { justify-self: end; }
+@media (forced-colors: active) { .guidance-switch input[type=checkbox] { appearance: auto; } }

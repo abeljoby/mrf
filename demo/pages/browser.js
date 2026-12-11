@@ -1,6 +1,6 @@
 import { loadPyodide } from "./runtime/pyodide.mjs";
 
-const home = "/requests?role=Engineer";
+const home = "/dashboard?role=Supervisor";
 const runtimeURL = new URL("./runtime/", import.meta.url).href;
 const dbFile = "/demo.sqlite3";
 let python;
@@ -93,7 +93,7 @@ function reportError(error) {
 }
 
 function route() {
-  return location.hash.startsWith("#/") ? location.hash.slice(1) : home;
+  return location.hash.startsWith("#/") && location.hash !== "#/" ? location.hash.slice(1) : home;
 }
 
 async function navigate(path, form = null) {

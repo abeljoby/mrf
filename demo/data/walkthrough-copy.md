@@ -1,8 +1,11 @@
 | Page or step | Highlight | Exact prompt |
 | --- | --- | --- |
-| First visit | Welcome dialog | **Welcome to the MRF Portal.** In this walkthrough, you’ll follow one material request from approval to delivery and see how each item gets fulfilled and reaches the site. |
-| Material Requests | **MRF-0001** card | **Open MRF-0001.** This MRF is attached to the complaint CMP-1042. Open its material request to see what the site needs. |
-| MRF · Request details | Requested Materials | **Check the quantities.** The Supervisor requested 10 air filters, 2 LED drivers, and 1 pressure valve. |
+| First visit | Welcome dialog | **Welcome to the MRF Portal.** Start on the Supervisor dashboard for Marina Tower. You’ll submit a material request, switch roles to approve it and arrange delivery, then return as Supervisor to confirm what arrived. |
+| Supervisor · Dashboard | **My action items** | **Welcome to your dashboard.** My action items shows what needs your attention. My Material Requests lets you track requests you’ve submitted. Select **New Request** to request materials for Marina Tower. |
+| Return to dashboard | **Open dashboard** | **Start on the Supervisor dashboard.** Select **Open dashboard** to continue the walkthrough. |
+| Supervisor · Create request | **Submit Request** | **Send your request for review.** The complaint, site, and materials are filled in for you. Review the quantities, add any notes, then select **Submit Request** to send it to the Engineer. |
+| Supervisor · Submitted | **Switch to Engineer to approve** | **Your request is ready for Engineer review.** Select **Switch to Engineer to approve** to review the materials from the Engineer’s side. |
+| MRF · Request details | Requested Materials | **Check the quantities.** The request includes 10 air filters, 2 LED drivers, and 1 pressure valve. |
 | MRF · Engineer review | **Approve request** in the right panel | **Give the first approval.** You’re viewing the request as the Engineer. Review the materials, then select **Approve request** to send it to the Manager. |
 | MRF · Manager review | **Switch to Manager to approve** | **Take the Manager’s turn.** Switch to Manager, then approve the request. This approval triggers the stock check. |
 | MRF · In fulfilment | **Stock & delivery** tab | **See how the request was split.** Open **Stock & delivery**. The system has reserved six filters and 2 LED drivers that were already in stock. The remaining four filters and the pressure valve are on a purchase requisition draft. |
@@ -33,4 +36,4 @@ These would appear on the visitor’s first visit to the relevant page. Someone 
 | Notifications | Linked MRF | **Open the request behind an update.** Select its MRF number to see the current stage and what happens next. |
 | Audit Logs | Event row | **Trace a workflow change.** Each entry records the time, role, event, and related MRF. |
 | Settings / User Management | Demo roles | **Choose a role to try.** Each role has different responsibilities. Select **Use role** to open its dashboard. |
-| Support | **Restart walkthrough** | **Take the tour again.** Restart the walkthrough here at any time. Your requests and stock balances will stay as they are. |
+| Support | **Restart walkthrough** | **Take the tour again.** Restart on the Supervisor dashboard to begin the tour again. Your earlier requests are saved. |

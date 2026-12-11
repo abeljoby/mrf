@@ -388,7 +388,7 @@ def layout(title, path, role, content, error=""):
         for choice in ROLES
     )
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>{h(title)} | Beam</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Beam MRF Portal</title>
 <link rel="stylesheet" href="/style.css"><script defer src="/shell.js"></script><script defer src="/walkthrough.js"></script></head><body class="{'detail-page' if detail else ''}">
 <div class="app-viewport"><a class="skip-link" href="#main">Skip to content</a><aside class="sidebar">
 <a class="brand" href="{h(url('/dashboard',role))}"><span class="brand-mark">{icon("robot")}</span>
@@ -593,6 +593,8 @@ aria-label="Remove {h(item["name"])}">{icon("delete")}</button></td></tr>""")
 <tbody>{"".join(rows)}</tbody></table></div><p id="materials-empty" class="empty" hidden>Choose a material to add it to the request.</p></section>"""
     notes = f'''<section class="form-section"><h2>{icon("notes")}Additional Notes</h2><textarea aria-label="Remarks" name="remarks"
 rows="4" maxlength="1000" placeholder="Add any special instructions or context for this request...">{h(field(submitted,"remarks"))}</textarea></section>'''
+    if not mrf and field(submitted, "walkthrough") == "start":
+        overview += '<input type="hidden" name="walkthrough" value="start">'
     actions = f'''<div class="form-footer"><a href="{back}">Cancel</a><button>{"Save Changes" if mrf else "Submit Request"} {icon("send")}</button></div>'''
     return '<div class="form-page">' + head + post_form(path, role, "edit" if mrf else "submit", overview + materials + notes + actions,
                             "panel request-form") + '</div><script src="/materials.js" defer></script>'
@@ -1019,7 +1021,15 @@ def workspace_page(db, path, role):
             (h(r), h(task), "Current role" if r == role else role_link("/dashboard", r, "Use role"))
             for r, task in ROLE_TASKS.items()
         ]
-        return title, page_heading(title) + panel(
+        guidance = ""
+        if path == "/settings":
+            switches = "".join(
+                f'<label class="guidance-switch"><span>{label}</span>'
+                f'<input type="checkbox" role="switch" data-preference="{key}" checked></label>'
+                for key, label in (("walkthrough", "Guided walkthrough"), ("hints", "Page hints"))
+            )
+            guidance = panel("Demo guidance", switches)
+        return title, page_heading(title) + guidance + panel(
             "Demo roles", table(("Role", "Responsibilities", "Session"), rows)
         )
     if path == "/support":
@@ -1146,7 +1156,15 @@ class DemoHandler(BaseHTTPRequestHandler):
             elif path == "/inventory":
                 title, content = "Inventory", show_inventory(db, role)
             elif path == "/new":
-                title, content = "New request", show_new(db, role, submitted or {})
+                values = submitted or {}
+                if submitted is None and field(parse_qs(urlsplit(self.path).query), "walkthrough") == "start":
+                    values = {"walkthrough": ["start"], "complaint": ["CMP-1042"], "site": ["Marina Tower"],
+                              "title": ["Marina Tower maintenance supplies"], "department": ["AC/HVAC"]}
+                    quantities = {"HV-101": "10", "EL-204": "2", "PL-302": "1"}
+                    for item in db.execute("SELECT id, code FROM items"):
+                        if item["code"] in quantities:
+                            values[f"qty_{item['id']}"] = [quantities[item["code"]]]
+                title, content = "New request", show_new(db, role, values)
             elif mrf_match:
                 req = db.execute("SELECT * FROM requests WHERE id = ?", (mrf_match[1],)).fetchone()
                 if req:
@@ -1177,7 +1195,7 @@ class DemoHandler(BaseHTTPRequestHandler):
     def do_GET(self):
         path, role = self.route()
         if path == "/":
-            self.redirect(url("/requests", "Engineer"))
+            self.redirect(url("/dashboard", "Supervisor"))
         elif path in ("/icons.svg","/inter.woff2","/profile.png"):
             mime = {"/icons.svg":"image/svg+xml","/inter.woff2":"font/woff2","/profile.png":"image/png"}[path]
             self.respond((ROOT / "static" / path[1:]).read_bytes(), mime)
@@ -1220,7 +1238,8 @@ class DemoHandler(BaseHTTPRequestHandler):
             return
         stock_action = field(form, "action") in ("create_po", "receive", "issue", "acknowledge")
         suffix = "/stock" if mrf_match and (mrf_match[2] or stock_action) else ""
-        self.redirect(url(f"/mrf/{mrf}{suffix}", role))
+        params = {"walkthrough": "submitted"} if path == "/new" and field(form, "walkthrough") == "start" else {}
+        self.redirect(url(f"/mrf/{mrf}{suffix}", role, **params))
 
 
 def main():

@@ -6,18 +6,18 @@ Run from the workspace with Python 3.10 or newer. No packages are needed.
 python3 demo/app.py
 ```
 
-Open [http://127.0.0.1:8000](http://127.0.0.1:8000) in a browser on the same machine. Material Requests opens in the Engineer role. Use the profile icon at the top right to switch demo roles. Select **MRF-0001** for the sample walkthrough, or use **New request** to start with a complaint number of your own.
+Open [http://127.0.0.1:8000](http://127.0.0.1:8000) in a browser on the same machine. The Supervisor dashboard opens by default. Use the profile icon at the top right to switch demo roles. Use **New Request** to start with a complaint number of your own.
 
 The **Dashboard** links to the approval inbox, inventory register, purchasing, stock release and deliveries. On a fresh database, the request list includes four sample requests across three departments. Open a PR, PO or delivery note from its register to inspect or print it. Supervisors can edit a submitted request until the engineer approves it.
 
 ## Walkthrough
 
-Choose **Start walkthrough** on your first visit for guided prompts on MRF-0001, or **Explore on my own** for one-time page tips. Use **Support → Restart walkthrough** to resume guidance on the existing request. The tour uses the wording in [walkthrough-copy.md](demo/data/walkthrough-copy.md).
+Choose **Start as Supervisor** on your first visit for a guided request, or **Explore on my own** for one-time page tips. Use **Support → Restart walkthrough** to return to the Supervisor dashboard and begin the tour again. The tour uses the wording in [walkthrough-copy.md](demo/data/walkthrough-copy.md).
 
-1. As **Engineer**, approve MRF-0001 for complaint CMP-1042 at Marina Tower. Switch to **Manager** and approve again.
-2. Inspect the split. The request needs 10 air filters, two LED drivers and one pressure valve. Stock covers six filters and both drivers. Four filters and the valve appear on draft PR-0001.
-3. Switch to **Stockist**. Release the available quantities and set a delivery date. Open DN-0001 to view or print it. Switch to **Supervisor** and acknowledge the delivery. The request remains open.
-4. Switch to **Purchase executive** and record a sample supplier to create PO-0001. As **Stockist**, record receipt of the shortage. You can enter fewer units to show partial receipt.
+1. On the **Supervisor dashboard**, select **New Request**. Review the prefilled request for complaint CMP-1042 at Marina Tower and select **Submit Request**. Switch to **Engineer** and approve the new MRF. Switch to **Manager** and approve again.
+2. Inspect the split. The request needs 10 air filters, two LED drivers and one pressure valve. On a fresh database, stock covers six filters and both drivers. Four filters and the valve appear on the draft requisition.
+3. Switch to **Stockist**. Release the available quantities and set a delivery date. Open the delivery note to view or print it. Switch to **Supervisor** and acknowledge the delivery. The request remains open.
+4. Switch to **Purchase executive** and record a sample supplier to create a purchase order. As **Stockist**, record receipt of the shortage. You can enter fewer units to show partial receipt.
 5. Release the received quantities on a new delivery note. As **Supervisor**, acknowledge delivery. Once every requested quantity is acknowledged, the MRF closes automatically.
 6. Open **Inventory** for on-hand, reserved and available balances. The MRF activity log records approvals and fulfilment.
 
